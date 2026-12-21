@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Station 5: Der Adventskranz</title>
+  <style type="text/css">
+  body { background-color: #0c1028; font-family: Arial, Helvetica, sans-serif; color: #222222; margin: 0; padding: 20px; line-height: 1.4; }
+  .box { background-color: #ffffff; max-width: 760px; margin: 0 auto; padding: 20px 30px; border: 4px solid #c8102e; }
+  h1 { color: #c8102e; }
+  h2 { color: #1a6b2f; clear: both; }
+  .hinweis { background-color: #fff6d5; border-left: 6px solid #e0a800; padding: 8px 12px; clear: both; }
+  .auftrag { background-color: #e8f4ea; border-left: 6px solid #1a6b2f; padding: 8px 12px; clear: both; }
+  .buchstabe { background-color: #c8102e; color: #ffffff; padding: 10px 14px; font-size: 115%; text-align: center; }
+  .buchstabe b { font-size: 160%; letter-spacing: 2px; }
+  .gl { font-size: 110%; background-color: #f3f3f3; padding: 6px 10px; }
+  .schloss { background-color: #eef1f8; border: 2px solid #0c1028; padding: 12px 14px; margin-top: 16px; }
+  .schloss input[type=text] { font-size: 120%; padding: 6px; width: 220px; }
+  .schloss button { font-size: 110%; padding: 6px 14px; background-color: #1a6b2f; color: #ffffff; border: none; cursor: pointer; }
+  .falsch { color: #c8102e; font-weight: bold; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: #1a6b2f; font-weight: bold; }
+  table.daten { border-collapse: collapse; }
+  table.daten td, table.daten th { border: 1px solid #999999; padding: 4px 10px; }
+  .klein { font-size: 80%; color: #666666; }
+  .gross { font-size: 400%; float: right; margin: 0 0 10px 20px; }
+  </style>
+<script type="text/javascript">
+function fnv(s) {
+  var h = 0x811c9dc5;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return ('0000000' + h.toString(16)).slice(-8);
+}
+function norm(s, mode) {
+  s = s.toLowerCase().trim().replace(/[\u2212\u2013]/g, '-');
+  s = s.replace(/\u00e4/g, 'ae').replace(/\u00f6/g, 'oe').replace(/\u00fc/g, 'ue').replace(/\u00df/g, 'ss');
+  s = s.replace(/\s+/g, '');
+  if (mode == 'zahl') {
+    s = s.replace(/\./g, ',').replace(/[^0-9,+\-]/g, '');
+    if (s.indexOf(',') >= 0) { s = s.replace(/0+$/, '').replace(/,$/, ''); }
+  } else if (mode == 'code') {
+    s = s.replace(/[^0-9+\-]/g, '');
+  } else if (mode == 'ziffern') {
+    s = s.replace(/[^0-9]/g, '');
+  } else if (mode == 'wort') {
+    s = s.replace(/[^a-z]/g, '');
+  }
+  return s;
+}
+function pruefe(pruef, mode) {
+  var n = norm(document.getElementById('antwort').value, mode);
+  if (n != '' && fnv('pruef:' + n) == pruef) {
+    window.location.href = fnv('datei:' + n) + fnv('raum:' + n) + '.html';
+  } else {
+    document.getElementById('meldung').innerHTML = 'Das Schloss bleibt zu. Prüft eure Lösung noch einmal.';
+  }
+  return false;
+}
+</script>
+</head>
+<body>
+<div class="box">
+<p class="buchstabe">Schloss 4 ist offen! Euer 4. Buchstabe lautet: <b>P</b><br><span style="font-size:80%;">Schreibt ihn auf euren Zettel.</span></p><h1>Station 5: Der Adventskranz</h1>
+<span class="gross">&#128367;</span>
+<p>Der Grinch hat die Kerzen des Adventskranzes zerbrochen. Ein Stück Wachs mit der Masse <b>2,82 g</b> ist übrig geblieben.
+Das Christkind zündet es trotzdem an.</p>
+<p>Kerzenwachs besteht aus Alkanen. Vereinfacht nehmen wir an, dass es nur aus <b>Icosan</b>, C<sub>20</sub>H<sub>42</sub>, besteht.</p>
+<div class="auftrag"><p>a) Formuliert die Reaktionsgleichung für die vollständige Verbrennung von Icosan.<br>
+b) Berechnet das Volumen an Kohlenstoffdioxid, das beim vollständigen Verbrennen des Wachsstücks bei Raumtemperatur entsteht.</p></div>
+<details><summary>Tipp 1</summary><p>Bei der vollständigen Verbrennung entstehen Kohlenstoffdioxid und Wasser. Ganzzahlige Koeffizienten bekommt ihr, wenn ihr mit 2 C<sub>20</sub>H<sub>42</sub> beginnt.</p></details><details><summary>Tipp 2</summary><p>Aus 1 mol Icosan entstehen 20 mol CO<sub>2</sub>. Das molare Volumen bei Raumtemperatur findet ihr in der Formelsammlung.</p></details>
+<div class="schloss">
+<form onsubmit="return pruefe('5c8143ac', 'zahl');">
+<p><b>&#128274; Der Code ist das Volumen an Kohlenstoffdioxid in Litern, gerundet auf eine Nachkommastelle.</b><br><span class="klein">Beispiel: 3,7 (ohne Einheit).</span></p>
+<p><input type="text" id="antwort" autocomplete="off"> <button type="submit">Schloss öffnen</button></p>
+<p id="meldung" class="falsch"></p>
+</form>
+</div>
+<hr>
+<p class="klein">Escape Room „Der Grinch im Weihnachtslabor“ – Chemie, Jgst. 10 (NTG)</p>
+</div>
+</body>
+</html>
