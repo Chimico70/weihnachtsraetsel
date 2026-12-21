@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Station 2: Die lila Engelsfedern</title>
+  <style type="text/css">
+  body { background-color: #0c1028; font-family: Arial, Helvetica, sans-serif; color: #222222; margin: 0; padding: 20px; line-height: 1.4; }
+  .box { background-color: #ffffff; max-width: 760px; margin: 0 auto; padding: 20px 30px; border: 4px solid #c8102e; }
+  h1 { color: #c8102e; }
+  h2 { color: #1a6b2f; clear: both; }
+  .hinweis { background-color: #fff6d5; border-left: 6px solid #e0a800; padding: 8px 12px; clear: both; }
+  .auftrag { background-color: #e8f4ea; border-left: 6px solid #1a6b2f; padding: 8px 12px; clear: both; }
+  .buchstabe { background-color: #c8102e; color: #ffffff; padding: 10px 14px; font-size: 115%; text-align: center; }
+  .buchstabe b { font-size: 160%; letter-spacing: 2px; }
+  .gl { font-size: 110%; background-color: #f3f3f3; padding: 6px 10px; }
+  .schloss { background-color: #eef1f8; border: 2px solid #0c1028; padding: 12px 14px; margin-top: 16px; }
+  .schloss input[type=text] { font-size: 120%; padding: 6px; width: 220px; }
+  .schloss button { font-size: 110%; padding: 6px 14px; background-color: #1a6b2f; color: #ffffff; border: none; cursor: pointer; }
+  .falsch { color: #c8102e; font-weight: bold; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: #1a6b2f; font-weight: bold; }
+  table.daten { border-collapse: collapse; }
+  table.daten td, table.daten th { border: 1px solid #999999; padding: 4px 10px; }
+  .klein { font-size: 80%; color: #666666; }
+  .gross { font-size: 400%; float: right; margin: 0 0 10px 20px; }
+  </style>
+<script type="text/javascript">
+function fnv(s) {
+  var h = 0x811c9dc5;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return ('0000000' + h.toString(16)).slice(-8);
+}
+function norm(s, mode) {
+  s = s.toLowerCase().trim().replace(/[\u2212\u2013]/g, '-');
+  s = s.replace(/\u00e4/g, 'ae').replace(/\u00f6/g, 'oe').replace(/\u00fc/g, 'ue').replace(/\u00df/g, 'ss');
+  s = s.replace(/\s+/g, '');
+  if (mode == 'zahl') {
+    s = s.replace(/\./g, ',').replace(/[^0-9,+\-]/g, '');
+    if (s.indexOf(',') >= 0) { s = s.replace(/0+$/, '').replace(/,$/, ''); }
+  } else if (mode == 'code') {
+    s = s.replace(/[^0-9+\-]/g, '');
+  } else if (mode == 'ziffern') {
+    s = s.replace(/[^0-9]/g, '');
+  } else if (mode == 'wort') {
+    s = s.replace(/[^a-z]/g, '');
+  }
+  return s;
+}
+function pruefe(pruef, mode) {
+  var n = norm(document.getElementById('antwort').value, mode);
+  if (n != '' && fnv('pruef:' + n) == pruef) {
+    window.location.href = fnv('datei:' + n) + fnv('raum:' + n) + '.html';
+  } else {
+    document.getElementById('meldung').innerHTML = 'Das Schloss bleibt zu. Prüft eure Lösung noch einmal.';
+  }
+  return false;
+}
+</script>
+</head>
+<body>
+<div class="box">
+<p class="buchstabe">Schloss 1 ist offen! Euer 1. Buchstabe lautet: <b>K</b><br><span style="font-size:80%;">Schreibt ihn auf euren Zettel.</span></p><h1>Station 2: Die lila Engelsfedern</h1>
+<span class="gross">&#128124;</span>
+<p>Hinter dem Labor sitzen die Engel und weinen: Der Grinch hat ihre schneeweißen Flügelfedern mit
+<b>Kaliumpermanganat-Lösung</b> lila gefärbt. Zum Glück steht im Regal <b>Wasserstoffperoxid</b>.</p>
+<p>In saurer Lösung reagieren Permanganat-Ionen (MnO<sub>4</sub><sup>−</sup>) mit Wasserstoffperoxid (H<sub>2</sub>O<sub>2</sub>)
+zu farblosen Mangan(II)-Ionen (Mn<sup>2+</sup>) und Sauerstoff (O<sub>2</sub>).</p>
+<div class="auftrag"><p>Formuliert die Teilgleichungen für Oxidation und Reduktion sowie die Redoxgleichung mit den kleinstmöglichen ganzzahligen Koeffizienten.</p></div>
+<details><summary>Tipp 1</summary><p>Im Wasserstoffperoxid hat Sauerstoff die Oxidationszahl −1. Im Sauerstoff-Molekül hat er 0. Welcher Stoff wird also oxidiert?</p></details><details><summary>Tipp 2</summary><p>Die Oxidation lautet: H<sub>2</sub>O<sub>2</sub> + 2 H<sub>2</sub>O → O<sub>2</sub> + 2 e<sup>−</sup> + 2 H<sub>3</sub>O<sup>+</sup>. Erst nach dem Addieren der Teilgleichungen kürzen.</p></details>
+<div class="schloss">
+<form onsubmit="return pruefe('b9f495d4', 'ziffern');">
+<p><b>&#128274; Der Code besteht aus dem Koeffizienten vor H<sub>3</sub>O<sup>+</sup> und dahinter dem Koeffizienten vor H<sub>2</sub>O in der Redoxgleichung.</b><br><span class="klein">Beispiel: Stünden 4 H<sub>3</sub>O<sup>+</sup> und 9 H<sub>2</sub>O in der Gleichung, lautet der Code 49.</span></p>
+<p><input type="text" id="antwort" autocomplete="off"> <button type="submit">Schloss öffnen</button></p>
+<p id="meldung" class="falsch"></p>
+</form>
+</div>
+<hr>
+<p class="klein">Escape Room „Der Grinch im Weihnachtslabor“ – Chemie, Jgst. 10 (NTG)</p>
+</div>
+</body>
+</html>
